@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family: sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: grid;
+    place-items: center;
+
+    background: whitesmoke;
+    background: linear-gradient(120deg, blue, skyblue);
+}
+
+form {
+    display: grid;
+    gap: 10px;
+
+    padding: 1em 2em;
+    width: 400px;
+
+    background: white;
+    
+    box-shadow: 0 0 13px white;
+    border-radius: 3px;
+}
+
+form h2 {
+    color: blue;
+}
+
+form input {
+    padding: .75em;
+    border-radius: 3px;
+    border: 1px solid lightgray;
+}
+
+form input[type="checkbox"],
+form label {
+    cursor: pointer;
+}
+
+form input[type="submit"] {
+    color: white;
+    background: blue;
+    cursor: pointer;
+}
+form input[type="submit"]:hover {
+    background: white;
+    color: black;
+    transition: .3s;
+}
+
+.success {
+    color: green;
+}
+
+.error {
+    color: red;
+}
+
+    </style>
+</head>
+<body>
+    
+    
+    <form id="form">
+        <h2>Login</h2>
+
+        <input type="text" id="username" name="username" placeholder="Enter username" />
+        <input type="password" id="password" name="password" placeholder="Password" />
+        <div>
+            <input type="checkbox" id="showpass" name="showpass">
+            <label for="showpass">show password</label>
+        </div>
+        <span id="user-message"></span>
+        <input type="submit" value="Log in" />
+    </form>
+
+    <script>
+      const users = [
+    {
+        id: 1,
+        name: "vincent",
+        email: "vincent@gmail.com",
+        passkey: "riya"
+    },
+    {
+        id: 2,
+        name: "ashwin",
+        email: "ashwin@gmail.com",
+        passkey: "priya"
+    },
+    {
+        id: 3,
+        name: "charan",
+        email: "charan@gmail.com",
+        passkey: "laya"
+    },
+    {
+        id: 4,
+        name: "pavan",
+        email: "pavan@gmail.com",
+        passkey: "vaya"
+    },
+]
+
+const checkFormData = (username, password) => 
+    users.find(
+        (user) => user.email === username.value && user.passkey === password.value
+    );
+
+const showPassword = (event) => {
+    let isChecked = event.target.checked
+    let password = document.getElementById("password")
+    password.type = isChecked ? "text" : "password"
+}
+document.getElementById("showpass").addEventListener("change", showPassword)
+
+
+const validateForm = (event) => {
+    event.preventDefault()
+
+    let username = event.target.username
+    let password = event.target.password
+    let message = document.getElementById("user-message")
+    let isSuccess = true
+
+    if (username.value === "" && password.value === "") {
+        message.innerHTML = "Please enter username and password"
+        username.style.borderColor = "red"
+        password.style.borderColor = "red"
+        isSuccess = false
+    } else if (username.value === "" && password.value !== "") {
+        message.innerHTML = "Please enter username"
+        username.style.borderColor = "red"
+        password.style.borderColor = "lightgray"
+        isSuccess = false
+    } else if (username.value !== "" && password.value === "") {
+        message.innerHTML = "Please enter password"
+        username.style.borderColor = "lightgray"
+        password.style.borderColor = "red"
+        isSuccess = false
+    } else {
+        username.style.borderColor = "lightgray"
+        password.style.borderColor = "lightgray"
+        
+        if (checkFormData(username, password)) {
+            message.innerHTML = "Login successful"
+            isSuccess = true
+            window.location.href = "dashboard.html"
+        }
+        else {
+            message.innerHTML = "Invalid username or password"
+            isSuccess = false
+        }
+    }
+    
+    message.classList.remove("success", "error")
+    message.classList.add(isSuccess ? "success" : "error")
+}
+document.getElementById("form").addEventListener("submit", validateForm)
+
+    </script>
+</body>
+</html>
